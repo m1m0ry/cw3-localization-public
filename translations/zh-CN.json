@@ -11879,7 +11879,7 @@
       "id": "text.bfebf0b5a4f480d2",
       "source": "This system looks nearly empty.  It almost looks like a place forgotten by time...",
       "context": "story_8_system / /System/Messages[1]/Message[1]/m[1]",
-      "translation": "这个星系看起来几乎是一片死寂。简直就像一个被时间遗忘的地方……",
+      "translation": "这个星系看起来几乎空无一物。简直就像一个被时间遗忘的地方……",
       "target": {
         "kind": "xml_text",
         "file": "CW3_Data/resources.assets",
@@ -12703,7 +12703,7 @@
       "id": "text.06847520997379f7",
       "source": "Lia, this world seems familiar.  I recognize that central structure and the surrounding stations.",
       "context": "Arca / /Game/Info[1]/Messages[1]/Message[1]/m[1]",
-      "translation": "莉娅，这个星球看起来很眼熟。我认得那个中央结构和周围的空间站。",
+      "translation": "莉娅，这个星球看起来很眼熟。我认得那个中央结构和周围的基站。",
       "target": {
         "kind": "xml_text",
         "file": "CW3_Data/resources.assets",
@@ -15079,7 +15079,7 @@
       "id": "text.131f061c0c50fa21",
       "source": "Jump to the 'Prospector Zone' and leave this Sector? Note you may directly access the Prospector Zone from the main menu as well.",
       "context": "Managed display v10 / method 100667033 / instruction 47",
-      "translation": "是否跳跃至“勘探者地带”并离开本星区？注意：你也可以从主菜单直接进入勘探者地带。",
+      "translation": "是否跃迁至“勘探者地带”并离开本星区？注意：你也可以从主菜单直接进入勘探者地带。",
       "target": {
         "kind": "managed",
         "method_token": 100666794,
@@ -21740,7 +21740,7 @@
       "id": "text.210cae34dfea7a58",
       "source": "AE Field Range",
       "context": "GUI caption / System.Void EditMapGUI::DoInhibitor(System.Boolean) / instruction 118",
-      "translation": "禁空力场范围",
+      "translation": "禁空场范围",
       "target": {
         "kind": "managed",
         "method_token": 100666038,
@@ -25429,7 +25429,7 @@
       "id": "text.a48b9674e09ec2bb",
       "source": "Soon!",
       "context": "Native event caption / System.Void GameEventManager::ShowEvent(GameEventManager/GAME_EVENT,System.String,UnityEngine.Vector2) / instruction 34",
-      "translation": "即将推出！",
+      "translation": "快了！",
       "target": {
         "kind": "managed",
         "method_token": 100667066,
@@ -26603,7 +26603,7 @@
       "id": "text.8a4ea1ed165b8ff8",
       "source": "Freeze",
       "context": "GUI caption / System.Void EditMapGUI::DoProspectorArtifact(System.Boolean) / instruction 55",
-      "translation": "冻结",
+      "translation": "冰冻弹",
       "target": {
         "kind": "managed",
         "method_token": 100666042,
@@ -26616,7 +26616,7 @@
       "id": "text.12a2231b73807235",
       "source": "Mass",
       "context": "GUI caption / System.Void EditMapGUI::DoProspectorArtifact(System.Boolean) / instruction 62",
-      "translation": "质量",
+      "translation": "质量弹",
       "target": {
         "kind": "managed",
         "method_token": 100666042,
@@ -26629,7 +26629,7 @@
       "id": "text.10c79cfa063f05a5",
       "source": "Convert",
       "context": "GUI caption / System.Void EditMapGUI::DoProspectorArtifact(System.Boolean) / instruction 69",
-      "translation": "转换",
+      "translation": "转化弹",
       "target": {
         "kind": "managed",
         "method_token": 100666042,
@@ -26642,7 +26642,7 @@
       "id": "text.2b2e0ea662ace29d",
       "source": "Packet",
       "context": "GUI caption / System.Void EditMapGUI::DoSupplyDroneLandingPad(System.Boolean) / instruction 69",
-      "translation": "数据包",
+      "translation": "物资包",
       "target": {
         "kind": "managed",
         "method_token": 100666044,
