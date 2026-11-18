@@ -1,12 +1,9 @@
 # CW3 工程规则
 
-- **仓库职责与目标环境**：本仓库维护汉化源码、译文和构建工具，仅针对 Windows 与原生 macOS 的 Steam 2.12 / build 22453699（Unity 5.2.3f1）。通用构建步骤见 `docs/build.md`。
-- **路径与版本控制**：通过 `config.local.json` 配置本地安装与构建输入路径，不在源码中硬编码个人路径。构建目录保持 Git 忽略；原版文件、构建产物、备份、缓存、日志、密钥和存档不提交到 Git。
-- **译文唯一来源**：译文统一在 `translations/zh-CN.json` 中维护，使用 `tools/workflow.py check` 校验、`tools/independent.py` 构建，不直接手改生成的 TSV、C# 映射或游戏二进制文件。
-- **显示与修改边界**：仅在显示边界做汉化替换，不翻译内部 ID、状态值、回调和资源键。保留 Unity 脚本索引、对象引用和未声明字段，不绕过版本及哈希校验。
-- **安装与更新安全**：不在游戏运行时替换资源。重装或更新完整包时，保留用户的 `zh-CN.user.json`、字体配置、自定义字体、存档和已有备份。
-- **布局与渲染依据**：非显然的资源数值、布局或渲染修复，需在代码注释或文档中简明记录问题症状、机制与取值依据、验证范围及撤销条件（未知依据需明确标注）。已有记录见[布局与渲染依据](docs/layout-and-rendering.md)。
-- **开发入口**：维护操作优先使用 `tools/dev.py`，环境与流程见 `docs/development.md`。中断后用 `status` / `resume` 继续同一阶段；不因观察工具失败而重复安装或自动回退。
-- **验证要求**：显示相关改动需按影响范围执行源码契约测试、检查结构状态或进行实机画面与真实输入验证，如实区分静态、调试、实际画面与真实输入的证据。
-- **调试与发行包**：调试模块默认关闭，接口与启停方法见 `docs/debug.md`。玩家发行包由 `tools/package_player.py` 生成，仅包含补丁必需文件，不包含调试模块、运行日志或原版构建依赖。
-- **开源许可**：自写代码采用 MIT 许可；字体遵循 OFL 1.1 并保留版权声明与许可证。字体来源见 `fonts/provenance.json`，许可范围见 `NOTICE.md` 和 `docs/licensing.md`。
+- 汉化仅支持 Windows 与原生 macOS 的 Steam 2.12 / build 22453699（Unity 5.2.3f1）。本机路径用 `config.local.json`，原版、产物、备份、缓存、日志、凭据和存档不入仓。
+- 译文真源是 `translations/zh-CN.json`。用 `tools/workflow.py check` 校验，按 [构建说明](docs/build.md) 生成 TSV、C# 映射和补丁。
+- 替换限于显示边界。保留内部 ID、状态、回调、资源键、Unity 脚本索引、引用与未声明字段，并核验版本和哈希。
+- 游戏退出后才能替换资源。安装或更新保留 `zh-CN.user.json`、字体配置、自定义字体、存档和备份。
+- 按影响选择契约、运行时结构、实机画面和真实输入验证，报告实际证据。非显然的资源数值、布局和渲染调整需记录症状、机制、取值依据、验证范围及撤销条件，见 [已有记录](docs/layout-and-rendering.md)。
+- 用 `tools/dev.py` 处理 [日常开发](docs/development.md)，中断可用 `status` / `resume`。观察失败时先核实候选状态。调试默认关闭，`tools/package_player.py` 的玩家包只含补丁所需文件。
+- 对外文案参考 `../private/backend/.agents/skills/cw3-public-copy/SKILL.md`（有本地私有库时）。保留自写代码 MIT 与字体 OFL 1.1 的声明及许可，字体来源见 `fonts/provenance.json`，许可范围见 [NOTICE](NOTICE.md)。
