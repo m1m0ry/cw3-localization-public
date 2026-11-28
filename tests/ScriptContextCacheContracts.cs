@@ -1,12 +1,37 @@
-using System;using System.Collections;using System.Collections.Generic;using System.Security.Cryptography;using System.Text;using System.Runtime.CompilerServices;using System.Diagnostics;
+using System;using System.Collections;using System.Collections.Generic;using System.Security.Cryptography;using System.Text;using System.Threading;using System.Diagnostics;
 class ScriptContextCacheContracts {
  static int checks,hashes,reads;static void Need(bool value,string reason){checks++;if(!value)throw new Exception(reason);}
  static string Hash(string code){hashes++;using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(Encoding.UTF8.GetBytes(code))).Replace("-","").ToLowerInvariant();}
  static int Statement(object command){reads++;return (int)command;}
  static ScriptContextCache Cache(){return new ScriptContextCache(Hash,Statement);}
  static ArrayList Commands(int count){var result=new ArrayList(count);for(int i=0;i<count;i++)result.Add(i%7==0?291:i%11==0?292:5);return result;}
- [MethodImpl(MethodImplOptions.NoInlining)]static WeakReference WeakSource(ScriptContextCache cache){var code=new string('x',1234);cache.Hash(code);return new WeakReference(code);}
- [MethodImpl(MethodImplOptions.NoInlining)]static WeakReference WeakCommands(ScriptContextCache cache){var commands=Commands(10);cache.Ordinals(commands,"weak");return new WeakReference(commands);}
+ static void CheckWeakOwners(ScriptContextCache cache){
+  WeakReference weakSource=null,weakCommands=null,controlProbe=null;
+  string retainedSource=null;
+  // Let Mono retire the stack that held the owners before testing the cache.
+  var worker=new Thread(()=>{
+   var source=new string('x',1234);
+   var commands=Commands(10);
+   cache.Hash(source);
+   cache.Ordinals(commands,"weak");
+   weakSource=new WeakReference(source);
+   weakCommands=new WeakReference(commands);
+
+   retainedSource=new string('y',1234);
+   cache.Hash(retainedSource);
+   controlProbe=new WeakReference(retainedSource);
+  });
+  worker.Start();
+  worker.Join();
+  GC.Collect();
+  GC.WaitForPendingFinalizers();
+  GC.Collect();
+  Need(controlProbe.IsAlive,"positive control detects a strongly retained source");
+  Need(!weakSource.IsAlive,"cache does not retain source");
+  Need(!weakCommands.IsAlive,"cache does not retain command graph");
+  GC.KeepAlive(retainedSource);
+  GC.KeepAlive(cache);
+ }
  static void Benchmark(){
   string[] codes=new string[4];ArrayList[] lists=new ArrayList[4];for(int i=0;i<4;i++){codes[i]=new string((char)('a'+i),8192);lists[i]=Commands(4096);}const int iterations=1024;string last=null,value=null;IList lastCommands=null;int[] previous=null;long checksum=0;
   hashes=reads=0;var watch=Stopwatch.StartNew();for(int n=0;n<iterations;n++){int j=n%4;if(codes[j]!=last){last=codes[j];value=Hash(last);}if(!Object.ReferenceEquals(lastCommands,lists[j])){lastCommands=lists[j];previous=new int[lists[j].Count];int ordinal=-1;for(int k=0;k<previous.Length;k++){int s=Statement(lists[j][k]);if(s==291||s==292)ordinal++;previous[k]=(s==291||s==292)?ordinal:-1;}}checksum+=value.Length+previous[0];}watch.Stop();int oldHashes=hashes,oldReads=reads;double oldMs=watch.Elapsed.TotalMilliseconds;
@@ -24,7 +49,7 @@ class ScriptContextCacheContracts {
   var failed=Cache();var bad=new ArrayList{291,"invalid",292};for(int n=0;n<2;n++){bool threw=false;try{failed.Ordinals(bad,"failure");}catch(InvalidCastException){threw=true;}Need(threw&&failed.RetainedOrdinals==0,"failed ordinal build is never published");}bad[1]=5;Need(failed.Ordinals(bad,"failure")[2]==1,"retry after failed ordinal build");
   int attempts=0;var broken=new ScriptContextCache(code=>{attempts++;throw new InvalidOperationException();},Statement);for(int n=0;n<2;n++)try{broken.Hash(a);}catch(InvalidOperationException){}Need(attempts==2,"failed hash is never published");
   bool rejected=false;try{cache.Ordinals(Commands(ScriptContextCache.MaxCommands+1),ah);}catch(ArgumentOutOfRangeException){rejected=true;}Need(rejected,"original command limit");
-  var weakSource=WeakSource(cache);var weakCommands=WeakCommands(cache);for(int n=0;n<3;n++){GC.Collect();GC.WaitForPendingFinalizers();}Need(!weakSource.IsAlive&&!weakCommands.IsAlive,"cache does not retain source or command graph");
+  CheckWeakOwners(cache);
   Benchmark();Console.WriteLine("PASS "+checks+" script cache contracts");
  }
 }
