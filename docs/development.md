@@ -1,6 +1,6 @@
 # 维护入口
 
-日常开发使用 `tools/dev.py`，复用已有构建、安装和调试工具。源码检查可以在本地或云环境运行；固定输入的 Windows/macOS 完整包默认使用现有 GitHub Actions；输入已就绪时可显式本地构建，无需先推送源码。原生 Mac 安装和实机诊断在 Mac 上执行。
+日常使用 `tools/dev.py`。源码检查可在本地或云端运行；Windows/macOS 完整包默认由现有 GitHub Actions 构建。已有固定输入时可直接本地构建，原生 Mac 安装与实机诊断在 Mac 上执行。
 
 ## 一次配置环境
 
@@ -24,9 +24,9 @@ python3 tools/dev.py doctor
 python3 tools/dev.py test
 ```
 
-入口依次验证配置的 Python、当前虚拟环境、项目 `.venv`、当前解释器与 PATH；可用 `python_candidates` 添加已有环境。最后尝试 uv 的离线缓存，不自动下载或全局安装依赖。`doctor` 显示实际解释器和依赖版本。若维护者明确复用额外的纯 Python 依赖目录，可配置 `pythonpath` 数组，作用仅限所选解释器的子进程，不改变系统环境。正式发行仍优先使用锁定依赖的 CI；本地候选会记录实际 Python 版本、依赖版本及输入摘要，不宣称与 CI 字节一致。
+解释器依次从配置、当前虚拟环境、项目 `.venv`、当前解释器、PATH 和 uv 离线缓存查找；`python_candidates` 可补充已有环境。`doctor` 显示实际版本，不下载或全局安装依赖。`pythonpath` 仅对选中解释器的子进程生效。发行优先使用锁定依赖的 CI，本地候选记录实际版本与输入摘要。
 
-默认 `test` 执行译文检查、完整 Python 测试和不需要游戏文件的 C# 契约。仅修改 Python 时可用 `test --python-only`，结果明确记录 C# 未运行。Mono 可在 PATH 上，或使用上述已有工具链配置；不需要复制 CW3 原版输入。
+`test` 运行译文检查、完整 Python 测试和无需游戏输入的 C# 契约。纯 Python 改动可用 `test --python-only`；Mono 从 PATH 或上面的配置读取。
 
 ## 按改动运行
 
